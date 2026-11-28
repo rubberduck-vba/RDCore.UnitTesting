@@ -2,7 +2,7 @@
 <sup>_Ce document est disponible en [français](index.fr.md)_</sup>
 
 > [!NOTE]
-> RDCore.UnitTesting is pre-alpha. The extension starts with the platform and declares the test annotations, but it runs no test yet.
+> RDCore.UnitTesting is pre-alpha. The extension starts with the platform and declares the test annotations, but it does not run tests.
 
 ---
 ## What it is
@@ -19,7 +19,7 @@ Public Sub AddsTwoNumbers()
 End Sub
 ```
 
-The annotations are comments to VBA, so the module is still a VBA standard module.
+The annotations are comments to VBA, so the module remains a VBA standard module.
 
 ---
 ## The annotations
@@ -31,7 +31,7 @@ The annotations are comments to VBA, so the module is still a VBA standard modul
 |`'@ModuleInitialize`|A `Sub`|Runs once, before the module's first test.|
 |`'@ModuleCleanup`|A `Sub`|Runs once, after the module's last test.|
 |`'@TestInitialize`|A `Sub`|Runs before each test of the module.|
-|`'@TestCleanup`|A `Sub`|Runs after each test of the module, whatever its outcome.|
+|`'@TestCleanup`|A `Sub`|Runs after each test of the module, whatever the test's outcome.|
 |`'@IgnoreTest`|A test|The test does not run: its outcome is Ignored.|
 |`'@TestCase`|A test|A row of arguments: the test runs once for each row.|
 |`'@ExpectedError`|A test|The run-time error the test passes by raising, such as `VBR00013`.|
