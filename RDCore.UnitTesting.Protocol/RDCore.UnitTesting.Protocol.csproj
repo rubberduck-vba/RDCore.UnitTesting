@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyTitle>RDCore.UnitTesting.Protocol</AssemblyTitle>
+    <Description>The names and records of RDCore.UnitTesting's test protocol: its annotations, its diagnostic codes, and the tests it finds.</Description>
+    <!-- the package of this repository. -->
+    <IsPackable>true</IsPackable>
+    <PackageId>RDCore.UnitTesting.Protocol</PackageId>
+    <!-- a protocol's clients build on it: its public API is documented, and a public member without an xmldoc fails the build. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="RDCore.SDK" Version="$(RDCoreSdkVersion)" />
+  </ItemGroup>
+
+</Project>
