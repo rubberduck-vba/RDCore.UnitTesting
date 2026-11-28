@@ -1,6 +1,6 @@
 # Dependabot opens pull requests each week for the packages and actions of RDCore.UnitTesting that have a newer version: one per group below, and one
 # per package otherwise. An action is pinned by its commit, with its version in the comment beside it.
-# Left out: the RDCore.* packages, whose versions move with an RDCore release (Directory.Build.props).
+# Left out: the RDCore.* packages, whose versions the repository's projects set when they take a new RDCore release.
 version: 2
 updates:
   - package-ecosystem: nuget
