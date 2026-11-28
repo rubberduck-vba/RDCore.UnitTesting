@@ -1,0 +1,10 @@
+- name: Overview
+  href: index.md
+- name: Diagnostics
+  href: diagnostics/
+- name: API
+  href: api/
+- name: RDCore
+  href: https://rubberduck-vba.github.io/RDCore/
+- name: SDK
+  href: https://rubberduck-vba.github.io/RDCore.SDK/

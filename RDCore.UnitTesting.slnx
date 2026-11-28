@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".github/workflows/build.yml" />
+    <File Path="Directory.Build.props" />
+    <File Path="NOTICE.md" />
+    <File Path="PublishExtension.ps1" />
+    <File Path="README.fr.md" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="RDCore.UnitTesting/RDCore.UnitTesting.csproj" />
+  <Project Path="RDCore.UnitTesting.Protocol/RDCore.UnitTesting.Protocol.csproj" />
+  <Project Path="RDCore.UnitTesting.Tests/RDCore.UnitTesting.Tests.csproj" />
+</Solution>

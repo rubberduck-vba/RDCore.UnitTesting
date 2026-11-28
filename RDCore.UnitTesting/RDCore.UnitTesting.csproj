@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyTitle>RDCore.UnitTesting</AssemblyTitle>
+    <Description>The unit testing extension of the RDCore platform.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RDCore.UnitTesting.Protocol\RDCore.UnitTesting.Protocol.csproj" />
+    <InternalsVisibleTo Include="RDCore.UnitTesting.Tests" />
+  </ItemGroup>
+
+</Project>

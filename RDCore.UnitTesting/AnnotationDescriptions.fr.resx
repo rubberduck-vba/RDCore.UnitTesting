@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TestModule" xml:space="preserve">
+    <value>Fait de ce module standard un module de tests : ses tests s'exécutent dans une session qui leur est propre.</value>
+  </data>
+  <data name="TestMethod" xml:space="preserve">
+    <value>Fait de ce Sub un test de son module de tests.</value>
+  </data>
+  <data name="TestMethod_Category" xml:space="preserve">
+    <value>La catégorie du test, qui regroupe les tests dans une liste de résultats.</value>
+  </data>
+  <data name="ModuleInitialize" xml:space="preserve">
+    <value>Exécute ce Sub une seule fois, avant le premier test de son module.</value>
+  </data>
+  <data name="ModuleCleanup" xml:space="preserve">
+    <value>Exécute ce Sub une seule fois, après le dernier test de son module.</value>
+  </data>
+  <data name="TestInitialize" xml:space="preserve">
+    <value>Exécute ce Sub avant chaque test de son module.</value>
+  </data>
+  <data name="TestCleanup" xml:space="preserve">
+    <value>Exécute ce Sub après chaque test de son module, quel que soit le résultat du test.</value>
+  </data>
+  <data name="IgnoreTest" xml:space="preserve">
+    <value>Empêche ce test de s'exécuter : son résultat est Ignoré.</value>
+  </data>
+  <data name="TestCase" xml:space="preserve">
+    <value>Une rangée d'arguments pour ce test : le test s'exécute une fois pour chaque rangée, chacune avec son propre résultat.</value>
+  </data>
+  <data name="TestCase_Values" xml:space="preserve">
+    <value>Les arguments de la rangée, un pour chacun des paramètres du test, dans l'ordre.</value>
+  </data>
+  <data name="ExpectedError" xml:space="preserve">
+    <value>L'erreur d'exécution que ce test doit lever pour réussir. Un test qui lève une autre erreur, ou aucune, échoue.</value>
+  </data>
+  <data name="ExpectedError_Error" xml:space="preserve">
+    <value>Le code de diagnostic de l'erreur, comme VBR00013 pour l'erreur 13, ou le numéro de l'erreur, sous forme de nombre ou d'expression constante.</value>
+  </data>
+</root>
