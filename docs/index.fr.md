@@ -2,7 +2,7 @@
 <sup>_This document is available in [English](index.md)_</sup>
 
 > [!NOTE]
-> RDCore.UnitTesting est en pré-alpha. L'extension démarre avec la plateforme et déclare les annotations de test, mais elle n'exécute encore aucun test.
+> RDCore.UnitTesting est en pré-alpha. L'extension démarre avec la plateforme et déclare les annotations de test, mais elle n'exécute pas de tests.
 
 ---
 ## Ce que c'est
@@ -31,7 +31,7 @@ Les annotations sont des commentaires pour VBA : le module demeure un module sta
 |`'@ModuleInitialize`|Un `Sub`|S'exécute une seule fois, avant le premier test du module.|
 |`'@ModuleCleanup`|Un `Sub`|S'exécute une seule fois, après le dernier test du module.|
 |`'@TestInitialize`|Un `Sub`|S'exécute avant chaque test du module.|
-|`'@TestCleanup`|Un `Sub`|S'exécute après chaque test du module, quel que soit son résultat.|
+|`'@TestCleanup`|Un `Sub`|S'exécute après chaque test du module, quel que soit le résultat du test.|
 |`'@IgnoreTest`|Un test|Le test ne s'exécute pas : son résultat est Ignoré.|
 |`'@TestCase`|Un test|Une rangée d'arguments : le test s'exécute une fois pour chaque rangée.|
 |`'@ExpectedError`|Un test|L'erreur d'exécution que le test doit lever pour réussir, comme `VBR00013`.|

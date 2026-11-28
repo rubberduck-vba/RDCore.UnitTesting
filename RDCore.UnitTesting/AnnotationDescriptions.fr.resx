@@ -46,6 +46,6 @@
     <value>L'erreur d'exécution que ce test doit lever pour réussir. Un test qui lève une autre erreur, ou aucune, échoue.</value>
   </data>
   <data name="ExpectedError_Error" xml:space="preserve">
-    <value>Le code de l'erreur, comme VBR00013, dont le numéro est celui de l'erreur, ou ce numéro sous forme de nombre ou d'expression constante.</value>
+    <value>Le code de diagnostic de l'erreur, comme VBR00013 pour l'erreur 13, ou le numéro de l'erreur, sous forme de nombre ou d'expression constante.</value>
   </data>
 </root>
