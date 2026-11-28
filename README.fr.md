@@ -16,7 +16,7 @@ L'extension s'exécute dans la plateforme RDCore, à côté de son serveur de la
 
 ## État du projet
 
-RDCore.UnitTesting est en développement **pré-alpha**. Son protocole de test, le paquet RDCore.UnitTesting.Protocol, est sur [NuGet](https://www.nuget.org/packages/RDCore.UnitTesting.Protocol) en préversion. L'extension démarre avec la plateforme RDCore et déclare les annotations de test, que la plateforme complète et décrit. Elle découvre les tests d'un module et signale ceux qui ne peuvent pas s'exécuter, sous des codes `RDT`. Elle n'exécute pas de tests. `PublishExtension.ps1` la publie dans le dossier `Extensions` d'une plateforme.
+RDCore.UnitTesting est en développement **pré-alpha**. Son protocole de test, le paquet RDCore.UnitTesting.Protocol, est publié sur [NuGet](https://www.nuget.org/packages/RDCore.UnitTesting.Protocol) en préversion à chaque étiquette de version. L'extension démarre avec la plateforme RDCore et déclare les annotations de test, que la plateforme complète et décrit. Elle découvre les tests d'un module et signale ceux qui ne peuvent pas s'exécuter, sous des codes `RDT`. Elle n'exécute pas de tests. `PublishExtension.ps1` la publie dans le dossier `Extensions` d'une plateforme.
 
 [![NuGet](https://img.shields.io/nuget/vpre/RDCore.UnitTesting.Protocol)](https://www.nuget.org/packages/RDCore.UnitTesting.Protocol)
 [![Build and Test](https://github.com/rubberduck-vba/RDCore.UnitTesting/actions/workflows/build.yml/badge.svg)](https://github.com/rubberduck-vba/RDCore.UnitTesting/actions/workflows/build.yml)
