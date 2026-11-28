@@ -15,4 +15,31 @@
   <data name="NotAServerLaunch" xml:space="preserve">
     <value>RDCore.UnitTesting is an extension of the RDCore platform, which starts it: it does nothing on its own.</value>
   </data>
+  <data name="TestIsNotASub_Message" xml:space="preserve">
+    <value>'{0}' is not a Sub: '@{1}' runs only a Sub.</value>
+  </data>
+  <data name="TestParametersWithoutRows_Message" xml:space="preserve">
+    <value>Test '{0}' takes parameters and has no '@TestCase row: it has no arguments to run with.</value>
+  </data>
+  <data name="TestCaseArity_TooFew" xml:space="preserve">
+    <value>Too few values for test '{0}': it requires {1}, and this row gives {2}.</value>
+  </data>
+  <data name="TestCaseArity_TooMany" xml:space="preserve">
+    <value>Too many values for test '{0}': it takes at most {1}, and this row gives {2}.</value>
+  </data>
+  <data name="TestOutsideTestModule_Message" xml:space="preserve">
+    <value>'{0}' is in a module that has no '@TestModule: it does not run.</value>
+  </data>
+  <data name="SeveralSetupProcedures_Message" xml:space="preserve">
+    <value>Module '{0}' has {1} procedures with '@{2}', and a module has one.</value>
+  </data>
+  <data name="ExpectedErrorNotOnATest_Message" xml:space="preserve">
+    <value>'{0}' is not a test: '@ExpectedError applies to a test only.</value>
+  </data>
+  <data name="ExpectedErrorNotARuntimeErrorCode_Message" xml:space="preserve">
+    <value>'{0}' is not the code of a run-time error, which is VBR and five digits, such as VBR00013.</value>
+  </data>
+  <data name="ExpectedErrorHandled_Message" xml:space="preserve">
+    <value>Test '{0}' handles errors itself: an error it handles does not reach its run, and '@ExpectedError does not see it.</value>
+  </data>
 </root>

@@ -1,0 +1,16 @@
+- name: "RDT00001: Test is not a Sub"
+  href: rdt00001.md
+- name: "RDT00002: Test parameters without rows"
+  href: rdt00002.md
+- name: "RDT00003: Test case arity"
+  href: rdt00003.md
+- name: "RDT00004: Test outside a test module"
+  href: rdt00004.md
+- name: "RDT00005: Several setup procedures"
+  href: rdt00005.md
+- name: "RDT00006: Expected error not on a test"
+  href: rdt00006.md
+- name: "RDT00007: Expected error is not a run-time error's code"
+  href: rdt00007.md
+- name: "RDT00008: Expected error handled by the test"
+  href: rdt00008.md

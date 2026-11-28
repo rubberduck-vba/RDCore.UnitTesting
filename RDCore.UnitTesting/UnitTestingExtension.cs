@@ -11,6 +11,7 @@ using RDCore.SDK.Server;
 using RDCore.SDK.Server.Configuration;
 using RDCore.SDK.Server.Services;
 using RDCore.SDK.Server.Services.States;
+using RDCore.UnitTesting.Diagnostics;
 using System.Reflection;
 
 namespace RDCore.UnitTesting;
@@ -36,7 +37,7 @@ internal sealed class UnitTestingExtensionApp(
     };
 
     // every analyzer of the extension, which the handler runs on each document.
-    public static IReadOnlyList<IModuleAnalyzer> Analyzers { get; } = [];
+    public static IReadOnlyList<IModuleAnalyzer> Analyzers { get; } = [new TestShapeAnalyzer(), new TestModuleAnalyzer(), new ExpectedErrorAnalyzer()];
 
     protected override void ConfigureHandlers(IRDCoreLSPHandlerConfigurationBuilder builder) => builder.WithHandler<AnalyzerDiagnosticsHandler>();
 

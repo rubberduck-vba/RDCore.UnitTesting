@@ -16,7 +16,7 @@ L'extension s'exécute dans la plateforme RDCore, à côté de son serveur de la
 
 ## État du projet
 
-RDCore.UnitTesting est en développement **pré-alpha**, et aucun paquet n'est publié. L'extension démarre avec la plateforme RDCore et déclare les annotations de test, que la plateforme complète et décrit. Elle ne découvre encore aucun test et n'en exécute aucun. `PublishExtension.ps1` la publie dans le dossier `Extensions` d'une plateforme.
+RDCore.UnitTesting est en développement **pré-alpha**, et aucun paquet n'est publié. L'extension démarre avec la plateforme RDCore et déclare les annotations de test, que la plateforme complète et décrit. Elle découvre les tests d'un module et signale ceux qui ne peuvent pas s'exécuter, sous des codes `RDT`; elle n'en exécute encore aucun. `PublishExtension.ps1` la publie dans le dossier `Extensions` d'une plateforme.
 
 ## Licence
 

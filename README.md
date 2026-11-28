@@ -16,7 +16,7 @@ The extension runs inside the RDCore platform, beside its language server. It bu
 
 ## Project status
 
-RDCore.UnitTesting is in **pre-alpha** development, and no package is published. The extension starts with the RDCore platform and declares the test annotations, which the platform completes and describes. It finds no test and runs none yet. `PublishExtension.ps1` publishes it into a platform's `Extensions` folder.
+RDCore.UnitTesting is in **pre-alpha** development, and no package is published. The extension starts with the RDCore platform and declares the test annotations, which the platform completes and describes. It finds a module's tests and reports the ones that cannot run, under `RDT` codes; it runs none yet. `PublishExtension.ps1` publishes it into a platform's `Extensions` folder.
 
 ## Licence
 

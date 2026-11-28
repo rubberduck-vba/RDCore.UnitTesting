@@ -2,7 +2,7 @@
 <sup>_This document is available in [English](index.md)_</sup>
 
 > [!NOTE]
-> RDCore.UnitTesting est en pré-alpha. L'extension démarre avec la plateforme et déclare les annotations de test, mais elle n'exécute encore aucun test.
+> RDCore.UnitTesting est en pré-alpha. L'extension découvre les tests et signale ceux qui ne peuvent pas s'exécuter, mais elle n'exécute encore aucun test.
 
 ---
 ## Ce que c'est
@@ -43,7 +43,7 @@ Les annotations sont des commentaires pour VBA : le module demeure un module sta
 |---|---|
 |L'extension, démarrée par la plateforme|Fonctionne.|
 |Les annotations : complétion et descriptions dans l'éditeur|Fonctionne dans une plateforme RDCore qui charge l'extension.|
-|La découverte des tests, et les diagnostics d'un test qui ne peut pas s'exécuter|Non implémenté.|
+|La découverte des tests, et les [diagnostics](diagnostics/rdt00001.md) d'un test qui ne peut pas s'exécuter|Fonctionne dans une plateforme RDCore qui charge l'extension.|
 |L'exécution des tests, `Assert`, `rdc test`|Non implémenté.|
 
 ---
