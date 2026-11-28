@@ -63,7 +63,10 @@ internal sealed class TestModules
             new Dictionary<string, string>(), []) : null,
     };
 
-    public ModuleAnalysisContext Context => new(File, Parse, null);
+    // the kind of module the language server says it is; the context reads it from the parse when it does not say.
+    public ModuleType? Kind { get; init; }
+
+    public ModuleAnalysisContext Context => Kind is { } kind ? new(File, Parse, null) { ModuleKind = kind } : new(File, Parse, null);
 
     public static ParameterDeclarationNode Parameter(string name, bool optional = false, bool paramArray = false)
         => new(Next(), Lines(0, 0), name, IsOptional: optional, IsParamArray: paramArray);

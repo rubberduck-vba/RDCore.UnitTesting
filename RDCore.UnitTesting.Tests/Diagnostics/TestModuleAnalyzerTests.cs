@@ -1,3 +1,4 @@
+using RDCore.SDK.Model.AST.Declarations;
 using RDCore.UnitTesting.Diagnostics;
 using RDCore.UnitTesting.Protocol;
 using static RDCore.UnitTesting.Tests.TestModules;
@@ -26,13 +27,17 @@ public sealed class TestModuleAnalyzerTests
         CollectionAssert.AreEqual(new[] { (Outside, 0), (Outside, 3) }, Findings(Analyzer, module));
     }
 
-    // a form's module is a class module, where the platform reports a test annotation as written out of place: it is not read as a module of tests.
+    // a class module, a form's and a document module are never test modules, where the platform reports a test annotation as written out of place: they
+    // are not read as modules of tests. A form's module has a designer; the language server says what a class or a document module is.
     [TestMethod]
-    public void ATestInTheModuleOfAForm_IsNotReported()
+    [DataRow("a form", null)]
+    [DataRow("a class module", ModuleType.ClassModule)]
+    [DataRow("a document module", ModuleType.DocumentModule)]
+    public void ATestInAModuleThatIsNotAStandardModule_IsNotReported(string module, ModuleType? kind)
     {
-        var module = new TestModules { IsForm = true }.Annotate(TestAnnotations.TestMethod).Procedure("Adds");
+        var tests = new TestModules { IsForm = kind is null, Kind = kind }.Annotate(TestAnnotations.TestMethod).Procedure("Adds");
 
-        Assert.IsEmpty(Findings(Analyzer, module));
+        Assert.IsEmpty(Findings(Analyzer, tests), module);
     }
 
     [TestMethod]

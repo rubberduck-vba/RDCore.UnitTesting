@@ -50,15 +50,16 @@ internal static class TestDiscovery
     private static readonly string[] MemberAnnotations =
         [.. DiscoveredProcedure.Roles, TestAnnotations.IgnoreTest, TestAnnotations.TestCase, TestAnnotations.ExpectedError];
 
-    // each module of the document that has test annotations: the file's own module, and each block's. A class block or a form is never a test module, and
-    // the platform reports a test annotation written there: it is not read here.
+    // each standard module of the document that has test annotations: the file's own module, the kind the platform says it is, and each block's, its
+    // block's kind. A class module, a form's and a document module are never test modules, and the platform reports a test annotation written there: they
+    // are not read here.
     public static IEnumerable<DiscoveredModule> Of(ModuleAnalysisContext context)
     {
         var document = new RDCoreDocument(context.Document, context.ParseResult);
         foreach (var uri in document.ModuleUris)
         {
-            var block = context.ParseResult.BlockModules.FirstOrDefault(block => block.Uri == uri);
-            if (block is { Kind: not ModuleType.StdModule } || block is null && context.ParseResult.Designer is not null)
+            var kind = context.ParseResult.BlockModules.FirstOrDefault(block => block.Uri == uri)?.Kind ?? context.ModuleKind;
+            if (kind is not ModuleType.StdModule)
             {
                 continue;
             }
