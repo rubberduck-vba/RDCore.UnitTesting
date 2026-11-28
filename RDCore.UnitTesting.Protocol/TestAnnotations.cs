@@ -54,7 +54,7 @@ public static class TestAnnotations
 
     /// <summary>
     /// The member annotation of the run-time error a test passes by raising: <c>'@ExpectedError VBR00013</c>. Its argument is a run-time error's
-    /// diagnostic code, whose number is the error's number, or the error's number itself, as a number or a constant expression
+    /// diagnostic code, whose digits are the error's number, or the error's number itself, as a number or a constant expression
     /// (<c>vbObjectError + 513</c>).
     /// </summary>
     public const string ExpectedError = "ExpectedError";

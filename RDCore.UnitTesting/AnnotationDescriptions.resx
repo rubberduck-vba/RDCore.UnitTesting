@@ -46,6 +46,6 @@
     <value>The run-time error this test passes by raising. A test that raises another error, or none, fails.</value>
   </data>
   <data name="ExpectedError_Error" xml:space="preserve">
-    <value>The error's code, such as VBR00013, whose number is the error's number, or the error's number as a number or a constant expression.</value>
+    <value>The error's diagnostic code, such as VBR00013 for error 13, or the error's number, as a number or a constant expression.</value>
   </data>
 </root>

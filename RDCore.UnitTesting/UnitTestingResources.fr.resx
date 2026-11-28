@@ -31,7 +31,7 @@
     <value>'{0}' est dans un module qui n'a pas d'annotation '@TestModule : il ne s'exécute pas.</value>
   </data>
   <data name="SeveralSetupProcedures_Message" xml:space="preserve">
-    <value>Le module '{0}' a {1} procédures avec '@{2}', et un module n'en a qu'une.</value>
+    <value>Le module '{0}' a {1} procédures avec '@{2}' : un module n'en exécute qu'une.</value>
   </data>
   <data name="ExpectedErrorNotOnATest_Message" xml:space="preserve">
     <value>'{0}' n'est pas un test : '@ExpectedError ne s'applique qu'à un test.</value>
