@@ -1,4 +1,5 @@
 using RDCore.SDK.Platform.Protocol;
+using RDCore.UnitTesting.Protocol;
 using System.Collections.Immutable;
 
 namespace RDCore.UnitTesting.Running;
@@ -9,8 +10,8 @@ namespace RDCore.UnitTesting.Running;
 //  - an error ends only its test: the runner is the test's caller, records the outcome, runs the cleanup and goes on with the module's state as
 //    the test left it. A run that reset the session (an End statement) has the module initialized again before the next test;
 //  - a test whose module failed to initialize does not run, and fails naming the procedure that failed.
-// A cancel ends the whole run.
-internal sealed class TestRunner(ITestRunSessions sessions)
+// A cancel ends the whole run. Each result is given to onResult as its run ends, before the next test runs.
+internal sealed class TestRunner(ITestRunSessions sessions, Func<TestRunResult, CancellationToken, Task>? onResult = null)
 {
     public async Task<ImmutableArray<ModuleResult>> RunAsync(Uri project, IEnumerable<ModulePlan> modules, CancellationToken token)
     {
@@ -26,6 +27,15 @@ internal sealed class TestRunner(ITestRunSessions sessions)
     public async Task<ModuleResult> RunAsync(Uri project, ModulePlan module, CancellationToken token)
     {
         var results = ImmutableArray.CreateBuilder<TestRunResult>();
+        async Task AddAsync(TestRunResult result)
+        {
+            results.Add(result);
+            if (onResult is not null)
+            {
+                await onResult(result, token);
+            }
+        }
+
         await using var session = await sessions.OpenAsync(project, token);
         var initialized = await InitializeAsync(session, module, token);
         foreach (var test in module.Tests)
@@ -34,7 +44,7 @@ internal sealed class TestRunner(ITestRunSessions sessions)
             {
                 if (test.IsIgnored)
                 {
-                    results.Add(ResultOf(module, test, run, TestOutcome.Ignored));
+                    await AddAsync(ResultOf(module, test, run, TestOutcome.Ignored));
                     continue;
                 }
 
@@ -45,12 +55,12 @@ internal sealed class TestRunner(ITestRunSessions sessions)
 
                 if (initialized.Failure is { } failure)
                 {
-                    results.Add(failure.For(ResultOf(module, test, run, TestOutcome.Failed)));
+                    await AddAsync(failure.For(ResultOf(module, test, run, TestOutcome.Failed)));
                     continue;
                 }
 
                 var (result, reset) = await RunTestAsync(session, module, test, run, token);
-                results.Add(result);
+                await AddAsync(result);
                 initialized = initialized with { Reset = reset };
             }
         }

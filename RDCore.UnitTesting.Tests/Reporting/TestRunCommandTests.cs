@@ -1,4 +1,5 @@
 using RDCore.SDK.Platform.Protocol;
+using RDCore.UnitTesting.Protocol;
 using RDCore.UnitTesting.Reporting;
 using RDCore.UnitTesting.Running;
 using RDCore.UnitTesting.Tests.Running;

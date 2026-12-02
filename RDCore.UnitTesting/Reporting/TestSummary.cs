@@ -1,3 +1,4 @@
+using RDCore.UnitTesting.Protocol;
 using RDCore.UnitTesting.Running;
 using System.Globalization;
 

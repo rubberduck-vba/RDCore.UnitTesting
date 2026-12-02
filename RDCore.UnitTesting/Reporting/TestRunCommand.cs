@@ -4,9 +4,6 @@ using System.Globalization;
 
 namespace RDCore.UnitTesting.Reporting;
 
-// a project of the workspace, with its test modules: what `rdc test` runs, each module in a session of its own.
-internal sealed record class TestProject(Uri Uri, ImmutableArray<ModulePlan> Modules);
-
 // what `rdc test` does once its arguments are read and the workspace's tests are found: it runs every project's test modules, prints a line for each run
 // and the summary line last, writes the JUnit file when it was asked for, and answers the exit code (TestSummary).
 internal sealed class TestRunCommand(ITestRunSessions sessions)

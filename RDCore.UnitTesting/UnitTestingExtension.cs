@@ -13,6 +13,7 @@ using RDCore.SDK.Server.Services;
 using RDCore.SDK.Server.Services.States;
 using RDCore.UnitTesting.Diagnostics;
 using RDCore.UnitTesting.Reporting;
+using RDCore.UnitTesting.Requests;
 using RDCore.UnitTesting.Running;
 using System.Reflection;
 
@@ -41,13 +42,16 @@ internal sealed class UnitTestingExtensionApp(
     // every analyzer of the extension, which the handler runs on each document.
     public static IReadOnlyList<IModuleAnalyzer> Analyzers { get; } = [new TestShapeAnalyzer(), new TestModuleAnalyzer(), new ExpectedErrorAnalyzer()];
 
-    protected override void ConfigureHandlers(IRDCoreLSPHandlerConfigurationBuilder builder) => builder.WithHandler<AnalyzerDiagnosticsHandler>();
+    // the diagnostics, and the test protocol's requests (rdcore/test/), which the language server relays from its client.
+    protected override void ConfigureHandlers(IRDCoreLSPHandlerConfigurationBuilder builder)
+        => builder.WithHandler<AnalyzerDiagnosticsHandler>().WithHandler<DiscoverTestsHandler>().WithHandler<RunTestsHandler>();
 
     protected override void ConfigureServices(IServiceCollection services)
     {
         services.AddSingleton<ICoreDiagnosticsFactory>(Diagnostics);
-        // what `rdc test` sends the language server, over the connection's facade.
+        // what `rdc test` and the test protocol's requests send the language server, over the connection's facade; a run's results go the same way.
         services.AddScoped<IPlatformRequests, LanguageServerRequests>();
+        services.AddScoped<ITestResultSink, LanguageServerResults>();
         foreach (var analyzer in Analyzers)
         {
             services.AddSingleton(analyzer);

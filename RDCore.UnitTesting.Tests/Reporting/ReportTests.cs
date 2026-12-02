@@ -1,4 +1,5 @@
 using RDCore.SDK.Runtime.Libraries;
+using RDCore.UnitTesting.Protocol;
 using RDCore.UnitTesting.Reporting;
 using RDCore.UnitTesting.Running;
 using System.Xml.Linq;

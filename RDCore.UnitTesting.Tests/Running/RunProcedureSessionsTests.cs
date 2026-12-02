@@ -1,6 +1,7 @@
 using RDCore.SDK.Extensibility;
 using RDCore.SDK.Platform.Components;
 using RDCore.SDK.Platform.Protocol;
+using RDCore.UnitTesting.Protocol;
 using RDCore.UnitTesting.Running;
 
 namespace RDCore.UnitTesting.Tests.Running;

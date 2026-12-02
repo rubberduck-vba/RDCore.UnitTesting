@@ -28,15 +28,9 @@ internal sealed class TestVerb(IPlatformRequests requests) : ICliVerb
             arguments = arguments with { JUnitPath = Path.GetFullPath(path, run.WorkingFolder) };
         }
 
-        var answer = await requests.SendAsync<WorkspaceModulesParams, PlatformJsonEnvelope>(new WorkspaceModulesParams(), token);
-        // a module's syntax tree is as deep as its code nests: it is read, and its tests found, on a thread with the stack the platform's parse has.
-        var projects = LargeStackThread.Run(() => ProjectsOf(answer.Unwrap<WorkspaceModulesPayload>()));
+        var projects = await WorkspaceTests.ReadAsync(requests, token);
         return await new TestRunCommand(new RunProcedureSessions(requests)).RunAsync(arguments, projects, run.Out, token);
     }
-
-    private static TestProject[] ProjectsOf(WorkspaceModulesPayload workspace)
-        => [.. workspace.Projects.Select(project => new TestProject(project.ProjectFile,
-            [.. TestPlans.Of(project.Modules.SelectMany(module => TestDiscovery.Of(ModuleAnalyzerHost.ContextOf(module))))]))];
 }
 
 // the extension's requests to the language server, over the connection the verb runs on.

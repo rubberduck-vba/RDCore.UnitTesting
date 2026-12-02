@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <AssemblyTitle>RDCore.UnitTesting.Protocol</AssemblyTitle>
-    <Description>The names and records of RDCore.UnitTesting's test protocol: its annotations, its diagnostic codes, and the tests it finds.</Description>
+    <Description>RDCore.UnitTesting's test protocol: its annotations, and the requests a client finds and runs tests with.</Description>
     <!-- the package of this repository. -->
     <IsPackable>true</IsPackable>
     <PackageId>RDCore.UnitTesting.Protocol</PackageId>
@@ -10,8 +10,6 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="RDCore.SDK" Version="$(RDCoreSdkVersion)" />
-  </ItemGroup>
+  <!-- no package reference: a client, an IDE's add-in in the IDE's own process say, takes the records without the platform's SDK. -->
 
 </Project>

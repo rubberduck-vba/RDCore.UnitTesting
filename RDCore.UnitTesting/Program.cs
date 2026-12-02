@@ -5,6 +5,7 @@ using RDCore.SDK.Extensibility.Commands;
 using RDCore.SDK.Extensibility.Libraries;
 using RDCore.SDK.Server.Configuration;
 using RDCore.UnitTesting;
+using RDCore.UnitTesting.Diagnostics;
 using RDCore.UnitTesting.Protocol;
 using RDCore.UnitTesting.Reporting;
 using RDCore.UnitTesting.Runtime;

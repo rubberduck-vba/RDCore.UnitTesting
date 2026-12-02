@@ -3,6 +3,7 @@ using RDCore.SDK.Client;
 using RDCore.SDK.Extensibility.Diagnostics;
 using RDCore.SDK.Model.AST.Declarations;
 using RDCore.SDK.Platform.Protocol;
+using RDCore.UnitTesting.Diagnostics;
 using RDCore.UnitTesting.Protocol;
 using static RDCore.UnitTesting.Tests.TestModules;
 

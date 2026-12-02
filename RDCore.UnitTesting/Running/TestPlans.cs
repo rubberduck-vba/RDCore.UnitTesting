@@ -1,5 +1,6 @@
 using RDCore.SDK.Model.AST.Abstract;
 using RDCore.SDK.Model.AST.Expressions;
+using RDCore.SDK.Model.Source;
 using RDCore.SDK.Model.Values;
 using RDCore.SDK.Model.Values.Abstract;
 using RDCore.SDK.Platform.Protocol;
@@ -17,8 +18,11 @@ namespace RDCore.UnitTesting.Running;
 internal sealed record class ModulePlan(string Name, Uri Uri, ImmutableArray<string> ModuleInitialize, ImmutableArray<string> ModuleCleanup,
     ImmutableArray<string> TestInitialize, ImmutableArray<string> TestCleanup, ImmutableArray<TestPlan> Tests);
 
-// a test, and the runs it is: one with no argument, or one for each '@TestCase row.
-internal sealed record class TestPlan(string Name, string? Category, bool IsIgnored, ImmutableArray<TestRow> Runs, ExpectedError? Expected);
+// a test, and the runs it is: one with no argument, or one for each '@TestCase row. Range is where its procedure's name is.
+internal sealed record class TestPlan(string Name, string? Category, bool IsIgnored, ImmutableArray<TestRow> Runs, ExpectedError? Expected)
+{
+    public SourceRange Range { get; init; }
+}
 
 // one run of a test: the arguments of a row, as the host Let-coerces them to the test's parameters, and how a report names it. A row that does not give
 // each of its values as a literal is not run: Problem says why.
@@ -57,7 +61,7 @@ internal static partial class TestPlans
             ? [new TestRow(null, name, [])]
             : [.. rows.Select((row, index) => RowOf(name, index, row))];
         var expected = test.Annotation(TestAnnotations.ExpectedError) is { } annotation ? ExpectedOf(annotation) : null;
-        return new TestPlan(name, category, test.Annotation(TestAnnotations.IgnoreTest) is not null, runs, expected);
+        return new TestPlan(name, category, test.Annotation(TestAnnotations.IgnoreTest) is not null, runs, expected) { Range = test.Range };
     }
 
     private static TestRow RowOf(string test, int index, AnnotationTriviaNode row)
