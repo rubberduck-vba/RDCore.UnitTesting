@@ -28,7 +28,7 @@ namespace RDCore.UnitTesting.Tests.Runtime;
 public sealed class AssertCallProviderTests
 {
     // the members of RDTest's Assert module as the platform reads them from the extension's description.
-    private static readonly IReadOnlyList<VBProcedureMemberSymbol> AssertMembers = new LibrarySymbolReader(new Uri("file:///c:/workspace/"))
+    private static readonly IReadOnlyList<VBProcedureMemberSymbol> AssertMembers = new LibrarySymbolReader(new Uri("file:///c:/workspace/"), Environment.Is64BitProcess)
         .Read([LibraryJson.Read(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Symbols", "RDTest.json")))])
         .OfType<VBProcedureMemberSymbol>()
         .Where(member => member.GetProperty(SymbolProperties.Library) == "RDTest")
