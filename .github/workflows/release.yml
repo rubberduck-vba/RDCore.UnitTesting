@@ -100,7 +100,8 @@ jobs:
        grep -q "/$id.pdb\$" <<< "$sym" || { echo "::error::The symbols package has no $id.pdb."; exit 1; }
        ! grep -q '/RDCore.UnitTesting.dll$' <<< "$lib" || { echo "::error::The package holds the extension's assembly."; exit 1; }
        nuspec=$(unzip -p "packages/$id.$v.nupkg" "$id.nuspec")
-       grep -q 'id="RDCore.SDK"' <<< "$nuspec" || { echo "::error::The package does not depend on RDCore.SDK."; exit 1; }
+       # the protocol takes no package (a client takes its records without the platform's SDK).
+       ! grep -q '<dependency ' <<< "$nuspec" || { echo "::error::The package has a dependency; the protocol takes none."; exit 1; }
        # the page nuget.org shows: README.md at the package's root, which the nuspec names.
        unzip -Z1 "packages/$id.$v.nupkg" | grep -qx 'README.md' || { echo "::error::The package has no README.md at its root."; exit 1; }
        grep -q '<readme>README.md</readme>' <<< "$nuspec" || { echo "::error::The nuspec names no README.md."; exit 1; }
