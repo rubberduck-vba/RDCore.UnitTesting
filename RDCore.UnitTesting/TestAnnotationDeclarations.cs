@@ -1,4 +1,5 @@
 using RDCore.SDK.Extensibility.Annotations;
+using RDCore.UnitTesting.Discovery;
 using RDCore.UnitTesting.Protocol;
 
 namespace RDCore.UnitTesting;
@@ -29,6 +30,14 @@ internal sealed class TestAnnotationDeclarations : IAnnotationDeclarations
         Member(TestAnnotations.ExpectedError) with { Parameters = [new() { Name = "Error", Takes = AnnotationArgumentKind.ErrorNumber }] },
     ];
 
+    // a run calls a procedure with a role (DiscoveredProcedure.Roles), and no code of the project may: its annotation is an entry point, so that the
+    // platform does not report the procedure as never used.
     private static AnnotationDeclaration Member(string name)
-        => new() { Name = name, Targets = AnnotationTargets.Member, ModuleKinds = AnnotationModuleKinds.Standard };
+        => new()
+        {
+            Name = name,
+            Targets = AnnotationTargets.Member,
+            ModuleKinds = AnnotationModuleKinds.Standard,
+            IsEntryPoint = DiscoveredProcedure.Roles.Contains(name),
+        };
 }

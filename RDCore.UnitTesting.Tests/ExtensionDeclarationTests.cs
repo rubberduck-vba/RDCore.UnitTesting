@@ -89,6 +89,22 @@ public sealed class ExtensionDeclarationTests
         }
     }
 
+    // a run calls a test and its module's setup and cleanup: the platform reports none of them as never used, a finding whose fix deletes the procedure.
+    // The other annotations give a procedure no part in a run: '@TestCase is read only where '@TestMethod makes a test.
+    [TestMethod]
+    public void TheAnnotationsOfTheProceduresARunCalls_AreEntryPoints_AndNoOtherIs()
+    {
+        var declarations = ExtensionAnnotationsAttribute.Read(Extension)!.Declarations;
+
+        CollectionAssert.AreEquivalent(
+            new[]
+            {
+                TestAnnotations.TestMethod, TestAnnotations.ModuleInitialize, TestAnnotations.ModuleCleanup, TestAnnotations.TestInitialize,
+                TestAnnotations.TestCleanup,
+            },
+            declarations.Where(annotation => annotation.IsEntryPoint).Select(annotation => annotation.Name).ToArray());
+    }
+
     // every annotation and every parameter has a description in each language of the platform, and no description names a key the annotations do not
     // have, which the platform would refuse the extension for. A string the French resources lack is read as the English one, so each French description
     // differs from its English one.
