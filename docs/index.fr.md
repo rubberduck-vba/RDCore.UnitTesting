@@ -47,6 +47,16 @@ rdc test <workspace> [--report junit <path>]
 |`'@TestCase`|Un test|Une rangée d'arguments : le test s'exécute une fois pour chaque rangée.|
 |`'@ExpectedError`|Un test|L'erreur d'exécution que le test doit lever pour réussir, comme `VBR00013`.|
 
+### Comment écrire une annotation
+
+Un argument s'écrit après le nom de l'annotation, avec ou sans parenthèses : `'@TestMethod Arithmetique` équivaut à `'@TestMethod("Arithmetique")`. Les arguments que l'annotation ne prend pas, après une virgule, sont ignorés. Un commentaire après une annotation commence par un deux-points, comme dans `'@IgnoreTest : échoue le lundi`. Un texte après une annotation sans le deux-points la laisse sans effet, et l'éditeur le signale ([RDC00425](https://rubberduck-vba.github.io/RDCore/diagnostics/rdc00425.html)).
+
+Une exécution lit les annotations comme l'éditeur :
+
+- Quand `'@TestModule`, `'@TestMethod`, `'@TestCase` ou `'@ExpectedError` ne peut pas être lue (un texte après elle, ou un argument absent ou de la mauvaise sorte), les tests qu'elle concerne ne s'exécutent pas. Ils échouent, en disant pourquoi.
+- Suivie d'un texte, `'@IgnoreTest` n'ignore pas son test, et une annotation de préparation ou de nettoyage n'exécute pas sa procédure.
+- Une valeur d'une rangée `'@TestCase` est un littéral. Une expression comme `2 * 3`, ou le nom d'une constante, fait échouer sa rangée.
+
 ---
 ## Ce qui fonctionne
 

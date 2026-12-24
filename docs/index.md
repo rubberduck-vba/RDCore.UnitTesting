@@ -47,6 +47,16 @@ rdc test <workspace> [--report junit <path>]
 |`'@TestCase`|A test|A row of arguments: the test runs once for each row.|
 |`'@ExpectedError`|A test|The run-time error the test passes by raising, such as `VBR00013`.|
 
+### How an annotation is written
+
+An argument is written after the annotation's name, with or without parentheses: `'@TestMethod Arithmetic` is `'@TestMethod("Arithmetic")`. Arguments the annotation does not take, after a comma, are ignored. A comment after an annotation starts with a colon, as in `'@IgnoreTest : fails on Mondays`. Text after an annotation without the colon leaves the annotation without effect, and the editor reports it ([RDC00425](https://rubberduck-vba.github.io/RDCore/diagnostics/rdc00425.html)).
+
+A run reads the annotations as the editor does:
+
+- When `'@TestModule`, `'@TestMethod`, `'@TestCase` or `'@ExpectedError` cannot be read (text after it, or an argument that is missing or of the wrong kind), the tests it is for do not run. They fail, and say why.
+- With text after it, `'@IgnoreTest` does not ignore its test, and a setup or cleanup annotation does not make its procedure run.
+- A value of a `'@TestCase` row is a literal. An expression such as `2 * 3`, or the name of a constant, fails its row.
+
 ---
 ## What works
 
