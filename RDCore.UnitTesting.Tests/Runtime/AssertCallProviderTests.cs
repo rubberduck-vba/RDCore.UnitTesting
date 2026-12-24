@@ -96,6 +96,11 @@ public sealed class AssertCallProviderTests
 
         public RuntimeSemanticsEvaluationResult Error(int number, SourceLocation location, string verbose) => throw new NotSupportedException();
 
+        public RuntimeSemanticsEvaluationResult Error(int number, string? description, string? source, SourceLocation location, string verbose)
+            => throw new NotSupportedException();
+
+        public IExtensionJson Json => throw new NotSupportedException();
+
         private static RuntimeSemanticsEvaluationResult Answer(bool answer) => RuntimeSemanticsEvaluationResult.Success(new VBBooleanValue(answer));
 
         private static VBTypedValue Held(VBTypedValue value) => value is VBVariantValue { TypedValue: var held } ? Held(held) : value;
