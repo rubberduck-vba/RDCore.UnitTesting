@@ -7,7 +7,7 @@
 <hr/>
 
 > [!NOTE]
-> RDCore.UnitTesting est une préversion alpha ([v0.1.0-alpha](https://github.com/rubberduck-vba/RDCore.UnitTesting/releases/tag/v0.1.0-alpha)), pour `rdc` v0.2.10-alpha ou plus récent. `rdc test <workspace>` exécute les tests d'un espace de travail à partir de la ligne de commande; l'éditeur n'en exécute aucun.
+> RDCore.UnitTesting est une préversion alpha ([v0.1.2-alpha](https://github.com/rubberduck-vba/RDCore.UnitTesting/releases/tag/v0.1.2-alpha)), pour `rdc` v0.6.0-alpha ou une version 0.6 plus récente. `rdc test <workspace>` exécute les tests d'un espace de travail à partir de la ligne de commande; l'éditeur n'en exécute aucun.
 
 ---
 ## Ce que c'est

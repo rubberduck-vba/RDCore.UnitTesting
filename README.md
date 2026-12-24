@@ -16,7 +16,7 @@ This repository is for **RDCore.UnitTesting**, the unit testing extension of the
 
 ## Installation
 
-The latest release is [v0.1.0-alpha](https://github.com/rubberduck-vba/RDCore.UnitTesting/releases/tag/v0.1.0-alpha), an alpha prerelease, for `rdc` v0.2.10-alpha or later. The extension builds from its source at that tag ([Building from source](#building-from-source)). From the repository root, `PublishExtension.ps1` builds the extension and publishes it into an RDCore platform's `Extensions/RDCore.UnitTesting/` folder:
+The latest release is [v0.1.2-alpha](https://github.com/rubberduck-vba/RDCore.UnitTesting/releases/tag/v0.1.2-alpha), an alpha prerelease, for `rdc` v0.6.0-alpha or a later 0.6 release. The extension builds from its source at that tag ([Building from source](#building-from-source)). From the repository root, `PublishExtension.ps1` builds the extension and publishes it into an RDCore platform's `Extensions/RDCore.UnitTesting/` folder:
 
 ```powershell
 ./PublishExtension.ps1 -PlatformRoot <platform folder>

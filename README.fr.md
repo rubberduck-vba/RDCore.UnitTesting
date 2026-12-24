@@ -16,7 +16,7 @@ Ce dépôt est celui de **RDCore.UnitTesting**, l'extension de tests unitaires d
 
 ## Installation
 
-La dernière version est [v0.1.0-alpha](https://github.com/rubberduck-vba/RDCore.UnitTesting/releases/tag/v0.1.0-alpha), une préversion alpha, pour `rdc` v0.2.10-alpha ou plus récent. L'extension se compile à partir de ses sources à cette étiquette ([Compiler à partir des sources](#compiler-à-partir-des-sources)). À partir de la racine du dépôt, `PublishExtension.ps1` compile l'extension et la publie dans le dossier `Extensions/RDCore.UnitTesting/` d'une plateforme RDCore :
+La dernière version est [v0.1.2-alpha](https://github.com/rubberduck-vba/RDCore.UnitTesting/releases/tag/v0.1.2-alpha), une préversion alpha, pour `rdc` v0.6.0-alpha ou une version 0.6 plus récente. L'extension se compile à partir de ses sources à cette étiquette ([Compiler à partir des sources](#compiler-à-partir-des-sources)). À partir de la racine du dépôt, `PublishExtension.ps1` compile l'extension et la publie dans le dossier `Extensions/RDCore.UnitTesting/` d'une plateforme RDCore :
 
 ```powershell
 ./PublishExtension.ps1 -PlatformRoot <dossier de la plateforme>

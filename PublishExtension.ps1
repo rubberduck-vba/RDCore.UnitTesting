@@ -10,7 +10,7 @@ manifest records the SHA-512 of the executable, so nothing may change the execut
 The platform's rdc describes the extension, through the dotnet host (`dotnet runtime/rdc.dll`), so a tree published for another system is described the
 same way.
 It describes it as an unsigned local build (`--unsafe-dev-mode`), as PlatformPublish.ps1 does for the extensions it publishes.
-The platform is built on an RDCore.SDK at least as recent as the one RDCore.UnitTesting is built on.
+The platform is built on an RDCore.SDK of the same minor version as the one RDCore.UnitTesting is built on, and at least as recent.
 
 .PARAMETER PlatformRoot
 The folder of the platform: the one that holds rdc, runtime/ and Extensions/.
