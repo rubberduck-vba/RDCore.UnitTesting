@@ -77,7 +77,7 @@ public sealed class ExtensionDeclarationTests
         var testCase = catalogue.Find(TestAnnotations.TestCase)!;
         Assert.IsTrue(testCase.Repeats);
         Assert.AreEqual((AnnotationArgumentKind.Literal, true), (testCase.Parameters.Single().Takes, testCase.Parameters.Single().Repeats));
-        Assert.IsNull(testCase.MaxArguments);
+        Assert.AreEqual((0, null), (testCase.MinArguments, testCase.MaxArguments));
         var category = catalogue.Find(TestAnnotations.TestMethod)!.Parameters.Single();
         Assert.AreEqual((AnnotationArgumentKind.Text, true), (category.Takes, category.IsOptional));
         var error = catalogue.Find(TestAnnotations.ExpectedError)!;

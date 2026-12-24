@@ -1,4 +1,6 @@
+using RDCore.SDK.Extensibility.Annotations;
 using RDCore.SDK.Extensibility.Diagnostics;
+using RDCore.SDK.Model.AST;
 using RDCore.SDK.Model.AST.Abstract;
 using RDCore.SDK.Model.AST.Expressions;
 using RDCore.SDK.Model.Errors;
@@ -25,7 +27,7 @@ internal sealed record class TestPlan(string Name, string? Category, bool IsIgno
 }
 
 // one run of a test: the arguments of a row, as the host Let-coerces them to the test's parameters, and how a report names it. A row that does not give
-// each of its values as a literal is not run: Problem says why.
+// each of its values as a literal, or that an annotation which is not valid is for, is not run: Problem says why.
 internal sealed record class TestRow(int? Row, string DisplayName, ImmutableArray<RunValue> Arguments, string? Problem = null);
 
 // the run-time error a test passes by raising ('@ExpectedError): its number, or null when the annotation's argument is not one the extension can read
@@ -41,48 +43,74 @@ internal static class TestPlans
     public static ModulePlan Of(DiscoveredModule module)
     {
         ImmutableArray<string> Named(string role)
-            => [.. module.Procedures.Where(procedure => procedure.Annotation(role) is not null).Select(procedure => procedure.Procedure.Name)];
+            => [.. module.Procedures.Where(procedure => procedure.InEffect(role) is not null).Select(procedure => procedure.Procedure.Name)];
 
+        // a '@TestModule that is not valid fails each test of its module, rather than leaving them out of the run.
+        var problem = ProblemOf(module.TestModule!);
         return new ModulePlan(module.Name, module.Uri, Named(TestAnnotations.ModuleInitialize), Named(TestAnnotations.ModuleCleanup),
-            Named(TestAnnotations.TestInitialize), Named(TestAnnotations.TestCleanup), [.. module.Tests.Select(Of)]);
+            Named(TestAnnotations.TestInitialize), Named(TestAnnotations.TestCleanup), [.. module.Tests.Select(test => Of(test, problem))]);
     }
 
-    private static TestPlan Of(DiscoveredProcedure test)
+    // an annotation that says what a test's outcome is ('@TestModule, '@TestMethod, '@TestCase, '@ExpectedError) and is not valid is not read: the runs it
+    // is for do not happen, and each fails saying why. One that is not valid of the others ('@IgnoreTest, the setups and cleanups) has no effect.
+    private static TestPlan Of(DiscoveredProcedure test, string? moduleProblem)
     {
         var name = test.Procedure.Name;
-        var category = test.Annotation(TestAnnotations.TestMethod)?.Children is [LiteralExpressionNode { StaticValue: var value }, ..]
-            ? value.ToRunValue()?.Value
-            : null;
+        var method = test.Written(TestAnnotations.TestMethod)!;
+        var category = method.IsValid ? method.ArgumentOf("Category")?.Text : null;
+        var error = test.Written(TestAnnotations.ExpectedError);
+        var problem = moduleProblem ?? ProblemOf(method) ?? (error is null ? null : ProblemOf(error));
         var rows = test.Rows.ToArray();
         ImmutableArray<TestRow> runs = rows.Length == 0
-            ? [new TestRow(null, name, [])]
-            : [.. rows.Select((row, index) => RowOf(name, index, row))];
-        var expected = test.Annotation(TestAnnotations.ExpectedError) is { } annotation ? ExpectedOf(annotation) : null;
-        return new TestPlan(name, category, test.Annotation(TestAnnotations.IgnoreTest) is not null, runs, expected) { Range = test.Range };
+            ? [new TestRow(null, name, [], problem)]
+            : [.. rows.Select((row, index) => RowOf(name, index, row, problem))];
+        var expected = error is { IsValid: true } ? ExpectedOf(error) : null;
+        return new TestPlan(name, category, test.InEffect(TestAnnotations.IgnoreTest) is not null, runs, expected) { Range = test.Range };
     }
 
-    private static TestRow RowOf(string test, int index, AnnotationTriviaNode row)
+    private static TestRow RowOf(string test, int index, BoundAnnotation row, string? problem)
     {
-        var values = row.Children.Select(ValueOf).ToArray();
-        var display = $"{test}({string.Join(", ", row.Children.Select(Written))})";
+        var display = $"{test}({string.Join(", ", row.Arguments.Select(argument => Written(argument.Node)))})";
+        if ((problem ?? ProblemOf(row)) is { } why)
+        {
+            return new TestRow(index, display, [], why);
+        }
+
+        // a value left out between two others ('@TestCase 1, , 3) is no value a run can pass.
+        var values = row.ArgumentsOf("Values").Select(argument => argument.IsLeftOut ? null : argument.Value.ToRunValue()).ToArray();
         return values.Any(value => value is null)
             ? new TestRow(index, display, [], UnitTestingResources.Run_RowValueNotALiteral)
             : new TestRow(index, display, [.. values!]);
     }
 
-    // a row's value: a literal, or a negated numeric literal; null for anything else, which the annotation's Literal kind does not allow.
-    private static RunValue? ValueOf(SyntaxNode argument) => argument switch
+    // why an annotation cannot be read; null for a valid one. Text left over after it comes first: the annotation then has no effect, and the platform
+    // says nothing else of it. Else its first error.
+    private static string? ProblemOf(BoundAnnotation annotation)
     {
-        LiteralExpressionNode literal => literal.StaticValue.ToRunValue(),
-        VBUnaryOperatorExpressionNode { Token: "-", Children: [LiteralExpressionNode { StaticValue: VBNumericTypedValue } literal] }
-            when literal.StaticValue.ToRunValue() is { Value: { } text } value => value with { Value = text.StartsWith('-') ? text[1..] : "-" + text },
-        _ => null,
-    };
+        if (annotation.Errors.OrderByDescending(error => error.Kind is AnnotationArgumentMismatchKind.LeftoverText).FirstOrDefault() is not { } error)
+        {
+            return null;
+        }
 
-    private static ExpectedError ExpectedOf(AnnotationTriviaNode annotation)
+        var name = annotation.Annotation.Name;
+        return error.Kind switch
+        {
+            AnnotationArgumentMismatchKind.LeftoverText
+                => string.Format(UnitTestingResources.Culture, UnitTestingResources.Run_TextAfterAnnotation, name),
+            AnnotationArgumentMismatchKind.Missing
+                => string.Format(UnitTestingResources.Culture, UnitTestingResources.Run_AnnotationArgumentMissing, name),
+            _ when annotation.Annotation.IsNamed(TestAnnotations.TestCase) => UnitTestingResources.Run_RowValueNotALiteral,
+            _ => string.Format(UnitTestingResources.Culture, UnitTestingResources.Run_AnnotationArgumentOfTheWrongKind, name,
+                Written(error.Argument!.Node)),
+        };
+    }
+
+    // the SDK reads the number of a numeric literal or a run-time error's code. Any other constant expression is read by NumberOf.
+    private static ExpectedError ExpectedOf(BoundAnnotation annotation)
     {
-        var text = string.Join(" ", annotation.Children.Select(Written));
-        return new ExpectedError(annotation.Children is [ExpressionNode argument] ? NumberOf(argument) : null, text);
+        var argument = annotation.ArgumentOf("Error")!;
+        var number = argument.ErrorNumber ?? (argument.Node is ExpressionNode expression ? NumberOf(expression) : null);
+        return new ExpectedError(number, Written(argument.Node));
     }
 
     // the error's number: a VBR code's digits, a numeric literal, or a sum or difference of those and vbObjectError. A name the extension cannot resolve

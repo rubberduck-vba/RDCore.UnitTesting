@@ -51,6 +51,15 @@
   <data name="Run_RowValueNotALiteral" xml:space="preserve">
     <value>A value of this row is not a literal: the row does not run.</value>
   </data>
+  <data name="Run_TextAfterAnnotation" xml:space="preserve">
+    <value>&apos;@{0} has no effect: the text after it is neither an argument nor another annotation. A comment after an annotation starts with a colon.</value>
+  </data>
+  <data name="Run_AnnotationArgumentMissing" xml:space="preserve">
+    <value>&apos;@{0} needs an argument, and none is written.</value>
+  </data>
+  <data name="Run_AnnotationArgumentOfTheWrongKind" xml:space="preserve">
+    <value>&apos;@{0} does not take {1} as its argument.</value>
+  </data>
   <data name="Run_AssertFailed" xml:space="preserve">
     <value>An Assert failed.</value>
   </data>

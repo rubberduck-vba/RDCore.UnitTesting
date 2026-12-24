@@ -27,6 +27,9 @@ internal static class UnitTestingResources
     public static CultureInfo Culture => CultureInfo.CurrentUICulture;
 
     public static string Run_RowValueNotALiteral => Get(nameof(Run_RowValueNotALiteral));
+    public static string Run_TextAfterAnnotation => Get(nameof(Run_TextAfterAnnotation));
+    public static string Run_AnnotationArgumentMissing => Get(nameof(Run_AnnotationArgumentMissing));
+    public static string Run_AnnotationArgumentOfTheWrongKind => Get(nameof(Run_AnnotationArgumentOfTheWrongKind));
     public static string Run_AssertFailed => Get(nameof(Run_AssertFailed));
     public static string Run_Inconclusive => Get(nameof(Run_Inconclusive));
     public static string Run_Error => Get(nameof(Run_Error));

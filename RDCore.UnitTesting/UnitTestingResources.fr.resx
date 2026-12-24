@@ -51,6 +51,15 @@
   <data name="Run_RowValueNotALiteral" xml:space="preserve">
     <value>Une valeur de cette rangée n&apos;est pas un littéral : la rangée ne s&apos;exécute pas.</value>
   </data>
+  <data name="Run_TextAfterAnnotation" xml:space="preserve">
+    <value>&apos;@{0} est sans effet : le texte qui suit n&apos;est ni un argument ni une autre annotation. Un commentaire après une annotation commence par un deux-points.</value>
+  </data>
+  <data name="Run_AnnotationArgumentMissing" xml:space="preserve">
+    <value>&apos;@{0} exige un argument, et aucun n&apos;est écrit.</value>
+  </data>
+  <data name="Run_AnnotationArgumentOfTheWrongKind" xml:space="preserve">
+    <value>&apos;@{0} n&apos;accepte pas {1} comme argument.</value>
+  </data>
   <data name="Run_AssertFailed" xml:space="preserve">
     <value>Un Assert a échoué.</value>
   </data>

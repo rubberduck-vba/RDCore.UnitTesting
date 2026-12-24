@@ -24,11 +24,18 @@ internal sealed class TestModules
     private int _id;
 
     // a comment line holding one annotation, on the next line.
-    public TestModules Annotate(string name, params SyntaxNode[] arguments)
+    public TestModules Annotate(string name, params SyntaxNode[] arguments) => AnnotateWritten(name, arguments);
+
+    // the same, with what else the parser says of the line: whether the arguments are in parentheses, and whether text is left over after them.
+    public TestModules AnnotateWritten(string name, SyntaxNode[] arguments, bool parentheses = false, bool textAfter = false)
     {
         _trivia.Add(new CommentTriviaNode(Id(), Lines(_line, _line), $"'@{name}"));
         var line = Lines(_line, _line);
-        _trivia.Add(new AnnotationTriviaNode(Id(), line, name, [.. arguments.Select(argument => argument with { SourceLocation = line })]));
+        _trivia.Add(new AnnotationTriviaNode(Id(), line, name, [.. arguments.Select(argument => argument with { SourceLocation = line })])
+        {
+            HasParentheses = parentheses,
+            Leftover = textAfter ? new AnnotationLeftover(line.Range) : null,
+        });
         _line++;
         return this;
     }
@@ -96,6 +103,12 @@ internal sealed class TestModules
     // an If block on the statement's line, whose body is that statement.
     public static Func<SourceLocation, SyntaxNode> InAnIfBlock(Func<SourceLocation, SyntaxNode> statement)
         => location => new IfBlockStatementNode(Next(), location, (ExpressionNode)Name("Ready"), new StatementBlock([statement(location)]), [], null);
+
+    // an argument left out before a written one: the gap of '@TestCase 1, , 3.
+    public static SyntaxNode LeftOut() => new MissingArgumentNode(Next(), Lines(0, 0));
+
+    public static SyntaxNode Times(int left, int right)
+        => new VBBinaryOperatorExpressionNode("*", Next(), Lines(0, 0), (ExpressionNode)Number(left), (ExpressionNode)Number(right));
 
     public static SyntaxNode Negative(int value) => new VBUnaryOperatorExpressionNode("-", Next(), Lines(0, 0), [Number(value)]);
 

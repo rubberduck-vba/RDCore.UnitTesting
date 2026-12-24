@@ -29,13 +29,13 @@ internal sealed class TestShapeAnalyzer : IModuleAnalyzer
             if (procedure.Procedure.MemberKind is not MemberKind.Procedure && procedure.RoleAnnotations.FirstOrDefault() is { } role)
             {
                 yield return new AnalyzerFinding(TestDiagnostics.TestIsNotASub, procedure.Range, DiagnosticSeverity.Warning,
-                    AnalyzerMessages.Format(UnitTestingResources.TestIsNotASub_Message, procedure.Procedure.Name, role.Name));
+                    AnalyzerMessages.Format(UnitTestingResources.TestIsNotASub_Message, procedure.Procedure.Name, role.Annotation.Name));
             }
 
             if (procedure.Procedure.AccessModifier is AccessModifier.Private or AccessModifier.Friend
                 && procedure.RoleAnnotations.FirstOrDefault() is { } runs)
             {
-                yield return NotPublic(procedure.Procedure, procedure.Range, runs.Name);
+                yield return NotPublic(procedure.Procedure, procedure.Range, runs.Annotation.Name);
             }
 
             if (!procedure.IsTest)
@@ -53,9 +53,10 @@ internal sealed class TestShapeAnalyzer : IModuleAnalyzer
                     AnalyzerMessages.Format(UnitTestingResources.TestParametersWithoutRows_Message, procedure.Procedure.Name));
             }
 
-            foreach (var row in rows)
+            // a row that is not valid gives no values to count.
+            foreach (var row in rows.Where(row => row.IsValid))
             {
-                var given = row.Children.Length;
+                var given = row.ArgumentsOf("Values").Length;
                 var message = given < required
                     ? AnalyzerMessages.Format(UnitTestingResources.TestCaseArity_TooFew, procedure.Procedure.Name, required, given)
                     : given > most
@@ -63,7 +64,7 @@ internal sealed class TestShapeAnalyzer : IModuleAnalyzer
                         : null;
                 if (message is not null)
                 {
-                    yield return new AnalyzerFinding(TestDiagnostics.TestCaseArity, row.SourceLocation.Range, DiagnosticSeverity.Warning, message);
+                    yield return new AnalyzerFinding(TestDiagnostics.TestCaseArity, row.Annotation.SourceLocation.Range, DiagnosticSeverity.Warning, message);
                 }
             }
         }

@@ -1,4 +1,5 @@
 using OmniSharp.Extensions.LanguageServer.Protocol.Models;
+using RDCore.SDK.Extensibility.Annotations;
 using RDCore.SDK.Extensibility.Diagnostics;
 using RDCore.SDK.Model.AST.Abstract;
 using RDCore.SDK.Model.AST.Expressions;
@@ -25,18 +26,20 @@ internal sealed partial class ExpectedErrorAnalyzer : IModuleAnalyzer
     {
         foreach (var procedure in TestDiscovery.Of(context).SelectMany(module => module.Procedures))
         {
-            if (procedure.Annotation(TestAnnotations.ExpectedError) is not { } expected)
+            // one with text left over after it has no effect, and nothing else is said of it.
+            if (procedure.Written(TestAnnotations.ExpectedError) is not { } expected
+                || expected.Errors.Any(error => error.Kind is AnnotationArgumentMismatchKind.LeftoverText))
             {
                 continue;
             }
 
             if (!procedure.IsTest)
             {
-                yield return new AnalyzerFinding(TestDiagnostics.ExpectedErrorNotOnATest, expected.SourceLocation.Range, DiagnosticSeverity.Warning,
+                yield return new AnalyzerFinding(TestDiagnostics.ExpectedErrorNotOnATest, expected.Annotation.SourceLocation.Range, DiagnosticSeverity.Warning,
                     AnalyzerMessages.Format(UnitTestingResources.ExpectedErrorNotOnATest_Message, procedure.Procedure.Name));
             }
 
-            if (expected.Children is [SimpleNameExpressionNode name, ..] && IsNotARuntimeErrorCode(name.IdentifierName))
+            if (expected.IsValid && expected.ArgumentOf("Error")?.Node is SimpleNameExpressionNode name && IsNotARuntimeErrorCode(name.IdentifierName))
             {
                 yield return new AnalyzerFinding(TestDiagnostics.ExpectedErrorNotARuntimeErrorCode, name.SourceLocation.Range, DiagnosticSeverity.Warning,
                     AnalyzerMessages.Format(UnitTestingResources.ExpectedErrorNotARuntimeErrorCode_Message, name.IdentifierName));

@@ -27,7 +27,7 @@ internal sealed class TestModuleAnalyzer : IModuleAnalyzer
                 {
                     if (procedure.RoleAnnotations.FirstOrDefault() is { } role)
                     {
-                        yield return new AnalyzerFinding(TestDiagnostics.TestOutsideTestModule, role.SourceLocation.Range, DiagnosticSeverity.Warning,
+                        yield return new AnalyzerFinding(TestDiagnostics.TestOutsideTestModule, role.Annotation.SourceLocation.Range, DiagnosticSeverity.Warning,
                             AnalyzerMessages.Format(UnitTestingResources.TestOutsideTestModule_Message, procedure.Procedure.Name));
                     }
                 }
@@ -35,7 +35,7 @@ internal sealed class TestModuleAnalyzer : IModuleAnalyzer
 
             foreach (var setup in Setups)
             {
-                var annotations = module.Procedures.Select(procedure => procedure.Annotation(setup)).OfType<AnnotationTriviaNode>().ToArray();
+                var annotations = module.Procedures.Select(procedure => procedure.InEffect(setup)?.Annotation).OfType<AnnotationTriviaNode>().ToArray();
                 if (annotations.Length < 2)
                 {
                     continue;

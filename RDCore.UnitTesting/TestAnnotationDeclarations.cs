@@ -20,11 +20,11 @@ internal sealed class TestAnnotationDeclarations : IAnnotationDeclarations
         Member(TestAnnotations.TestInitialize),
         Member(TestAnnotations.TestCleanup),
         Member(TestAnnotations.IgnoreTest),
-        // a row for each annotation: '@TestCase(1, "one") above '@TestCase(2, "two").
+        // a row for each annotation: '@TestCase(1, "one") above '@TestCase(2, "two"). A row with no value is one, for a test whose parameters are optional.
         Member(TestAnnotations.TestCase) with
         {
             Repeats = true,
-            Parameters = [new() { Name = "Values", Takes = AnnotationArgumentKind.Literal, Repeats = true }],
+            Parameters = [new() { Name = "Values", Takes = AnnotationArgumentKind.Literal, IsOptional = true, Repeats = true }],
         },
         // a run-time error's code (VBR00013), or its number as a number or a constant expression (13, vbObjectError + 513).
         Member(TestAnnotations.ExpectedError) with { Parameters = [new() { Name = "Error", Takes = AnnotationArgumentKind.ErrorNumber }] },

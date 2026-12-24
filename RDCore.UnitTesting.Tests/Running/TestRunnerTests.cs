@@ -100,7 +100,7 @@ public sealed class TestRunnerTests
     public async Task EachRow_IsARunOfItsOwn_WithItsValuesInOrder()
     {
         var module = Module().Annotate(TestAnnotations.TestMethod).Annotate(TestAnnotations.TestCase, Number(1), Text("one"))
-            .Annotate(TestAnnotations.TestCase, Negative(2), Text("minus two")).Procedure("Names", parameters: [Parameter("n"), Parameter("name")]);
+            .Annotate(TestAnnotations.TestCase, Number(-2), Text("minus two")).Procedure("Names", parameters: [Parameter("n"), Parameter("name")]);
         var sessions = new ScriptedSessions();
 
         var results = await RunAsync(sessions, module);
@@ -203,6 +203,20 @@ public sealed class TestRunnerTests
         Assert.AreEqual(TestOutcome.Ignored, results[0].Outcome);
         CollectionAssert.DoesNotContain(sessions.Calls, "Later");
         CollectionAssert.DoesNotContain(sessions.Calls, "TestInitialize");
+    }
+
+    // a run whose annotation is not valid does not happen: neither the test nor what would run it is called for, and the result says why.
+    [TestMethod]
+    public async Task ARunWithAProblem_FailsSayingWhy_AndTheTestIsNotCalled()
+    {
+        var module = Module().AnnotateWritten(TestAnnotations.TestMethod, [Name("checks")], textAfter: true).Procedure("Checks");
+        var sessions = new ScriptedSessions();
+
+        var test = (await RunAsync(sessions, module)).Single();
+
+        Assert.AreEqual((TestOutcome.Failed, FailureKind.Error), (test.Outcome, test.Failure));
+        Assert.AreEqual(string.Format(UnitTestingResources.Culture, UnitTestingResources.Run_TextAfterAnnotation, TestAnnotations.TestMethod), test.Message);
+        CollectionAssert.DoesNotContain(sessions.Calls, "Checks");
     }
 
     [TestMethod]
