@@ -49,7 +49,7 @@ rdc test <workspace> [--report junit <path>]
 
 ### How an annotation is written
 
-An argument is written after the annotation's name, with or without parentheses: `'@TestMethod Arithmetic` is `'@TestMethod("Arithmetic")`. Arguments the annotation does not take, after a comma, are ignored. A comment after an annotation starts with a colon, as in `'@IgnoreTest : fails on Mondays`. Text after an annotation without the colon leaves the annotation without effect, and the editor reports it ([RDC00425](https://rubberduck-vba.github.io/RDCore/diagnostics/rdc00425.html)).
+An argument is written after the annotation's name, with or without parentheses: `'@TestMethod Arithmetic` is `'@TestMethod("Arithmetic")`. `'@TestCase` takes a list of values; `'@TestMethod` and `'@ExpectedError` take one argument, and ignore what follows it after a comma. The other annotations take no argument: what follows one of them without parentheses, as in `'@IgnoreTest flaky`, is text after it. A comment after an annotation starts with a colon, as in `'@IgnoreTest : fails on Mondays`. Text after an annotation without the colon leaves the annotation without effect, and the editor reports it ([RDC00425](https://rubberduck-vba.github.io/RDCore/diagnostics/rdc00425.html)).
 
 A run reads the annotations as the editor does:
 

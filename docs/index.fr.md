@@ -49,7 +49,7 @@ rdc test <workspace> [--report junit <path>]
 
 ### Comment écrire une annotation
 
-Un argument s'écrit après le nom de l'annotation, avec ou sans parenthèses : `'@TestMethod Arithmetique` équivaut à `'@TestMethod("Arithmetique")`. Les arguments que l'annotation ne prend pas, après une virgule, sont ignorés. Un commentaire après une annotation commence par un deux-points, comme dans `'@IgnoreTest : échoue le lundi`. Un texte après une annotation sans le deux-points la laisse sans effet, et l'éditeur le signale ([RDC00425](https://rubberduck-vba.github.io/RDCore/diagnostics/rdc00425.html)).
+Un argument s'écrit après le nom de l'annotation, avec ou sans parenthèses : `'@TestMethod Arithmetique` équivaut à `'@TestMethod("Arithmetique")`. `'@TestCase` prend une liste de valeurs ; `'@TestMethod` et `'@ExpectedError` prennent un argument, et ignorent ce qui le suit après une virgule. Les autres annotations ne prennent aucun argument : ce qui suit l'une d'elles sans parenthèses, comme dans `'@IgnoreTest flaky`, est un texte après elle. Un commentaire après une annotation commence par un deux-points, comme dans `'@IgnoreTest : échoue le lundi`. Un texte après une annotation sans le deux-points la laisse sans effet, et l'éditeur le signale ([RDC00425](https://rubberduck-vba.github.io/RDCore/diagnostics/rdc00425.html)).
 
 Une exécution lit les annotations comme l'éditeur :
 
