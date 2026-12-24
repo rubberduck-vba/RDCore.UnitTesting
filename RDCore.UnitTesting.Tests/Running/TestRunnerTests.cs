@@ -205,7 +205,7 @@ public sealed class TestRunnerTests
         CollectionAssert.DoesNotContain(sessions.Calls, "TestInitialize");
     }
 
-    // a run whose annotation is not valid does not happen: neither the test nor what would run it is called for, and the result says why.
+    // a run whose annotation is not valid does not happen: the test is not called, and the result says why.
     [TestMethod]
     public async Task ARunWithAProblem_FailsSayingWhy_AndTheTestIsNotCalled()
     {

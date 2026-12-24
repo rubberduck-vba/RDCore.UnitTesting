@@ -76,7 +76,7 @@ internal static class TestPlans
             return new TestRow(index, display, [], why);
         }
 
-        // a value left out between two others ('@TestCase 1, , 3) is no value a run can pass.
+        // a value left out between two others ('@TestCase 1, , 3) is not a value a run can pass.
         var values = row.ArgumentsOf("Values").Select(argument => argument.IsLeftOut ? null : argument.Value.ToRunValue()).ToArray();
         return values.Any(value => value is null)
             ? new TestRow(index, display, [], UnitTestingResources.Run_RowValueNotALiteral)

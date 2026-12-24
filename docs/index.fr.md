@@ -57,6 +57,16 @@ Une exécution lit les annotations comme l'éditeur :
 - Suivie d'un texte, `'@IgnoreTest` n'ignore pas son test, et une annotation de préparation ou de nettoyage n'exécute pas sa procédure.
 - Une valeur d'une rangée `'@TestCase` est un littéral. Une expression comme `2 * 3`, ou le nom d'une constante, fait échouer sa rangée.
 
+### Limitations connues de `'@TestCase`
+
+Sur RDCore 0.6, certains littéraux ne parviennent pas au test tels qu'ils sont écrits.
+
+|Valeur d'une rangée|Ce qui arrive|À la place|
+|---|---|---|
+|Un littéral de date, `#2026-01-31#`|La rangée échoue avec l'erreur 13, Type mismatch.|Pour un paramètre `Date`, écrire la date comme un texte, `"2026-01-31"`.|
+|`Nothing`|La rangée échoue avec l'erreur 91.|Écrire un test distinct qui utilise `Nothing`.|
+|Un texte écrit comme une date et une heure ISO, `"2026-01-31T00:00:00"`|Le test reçoit un autre texte, comme `01/31/2026 00:00:00`.|Écrire une espace à la place du `T`, et remettre le `T` dans le test : `Replace(value, " ", "T")`.|
+
 ---
 ## Ce qui fonctionne
 
