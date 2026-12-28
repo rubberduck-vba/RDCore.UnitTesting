@@ -7,7 +7,7 @@
 <hr/>
 
 > [!NOTE]
-> RDCore.UnitTesting est une préversion alpha ([v0.1.2-alpha](https://github.com/rubberduck-vba/RDCore.UnitTesting/releases/tag/v0.1.2-alpha)), pour `rdc` v0.6.0-alpha ou une version 0.6 plus récente. `rdc test <workspace>` exécute les tests d'un espace de travail à partir de la ligne de commande; l'éditeur n'en exécute aucun.
+> RDCore.UnitTesting est une préversion alpha ([v0.1.3-alpha](https://github.com/rubberduck-vba/RDCore.UnitTesting/releases/tag/v0.1.3-alpha)), pour `rdc` v0.7.2-alpha ou une version 0.7 plus récente. `rdc test <workspace>` exécute les tests d'un espace de travail à partir de la ligne de commande. Dans HexIDE, l'explorateur de tests du complément RDCore 0.7.0-alpha ou plus récent les exécute aussi. VS Code n'en exécute aucun.
 
 ---
 ## Ce que c'est
@@ -57,16 +57,6 @@ Une exécution lit les annotations comme l'éditeur :
 - Suivie d'un texte, `'@IgnoreTest` n'ignore pas son test, et une annotation de préparation ou de nettoyage n'exécute pas sa procédure.
 - Une valeur d'une rangée `'@TestCase` est un littéral. Une expression comme `2 * 3`, ou le nom d'une constante, fait échouer sa rangée.
 
-### Limitations connues de `'@TestCase`
-
-Sur RDCore 0.6, certains littéraux ne parviennent pas au test tels qu'ils sont écrits.
-
-|Valeur d'une rangée|Ce qui arrive|À la place|
-|---|---|---|
-|Un littéral de date, `#2026-01-31#`|La rangée échoue avec l'erreur 13, Type mismatch.|Pour un paramètre `Date`, écrire la date comme un texte, `"2026-01-31"`.|
-|`Nothing`|La rangée échoue avec l'erreur 91.|Écrire un test distinct qui utilise `Nothing`.|
-|Un texte écrit comme une date et une heure ISO, `"2026-01-31T00:00:00"`|Le test reçoit un autre texte, comme `01/31/2026 00:00:00`.|Écrire une espace à la place du `T`, et remettre le `T` dans le test : `Replace(value, " ", "T")`.|
-
 ---
 ## Ce qui fonctionne
 
@@ -77,7 +67,7 @@ Sur RDCore 0.6, certains littéraux ne parviennent pas au test tels qu'ils sont 
 |La découverte des tests, et les [diagnostics](diagnostics/rdt00001.md) d'un test qui ne peut pas s'exécuter|Fonctionne dans une plateforme RDCore qui charge l'extension.|
 |L'exécution des tests avec `rdc test` : l'ordre d'exécution, les rangées `'@TestCase`, `'@ExpectedError` et le rapport JUnit|Fonctionne dans une plateforme RDCore qui charge l'extension.|
 |`Assert`, dans la bibliothèque `RDTest` : ses 13 vérifications, qui comparent comme `=` et `Is` dans le module appelant|Fonctionne.|
-|L'exécution des tests à partir de l'éditeur|Non implémenté.|
+|L'exécution des tests à partir d'un éditeur|Fonctionne dans HexIDE, avec le complément RDCore 0.7.0-alpha ou plus récent. Non implémentée dans VS Code.|
 
 ---
 [ACCUEIL](index.fr.md) • [HOME](index.md) | [RDCore](https://rubberduck-vba.github.io/RDCore/index.fr.html) | 🌐 [rubberduckvba.ca](https://rubberduckvba.ca)

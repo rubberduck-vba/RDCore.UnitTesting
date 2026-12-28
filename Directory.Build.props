@@ -2,10 +2,10 @@
 
   <PropertyGroup>
     <!-- the single version source for every project; a release tag must equal v<VersionPrefix>[-suffix], the suffix passed as -p:VersionSuffix. -->
-    <VersionPrefix>0.1.2</VersionPrefix>
+    <VersionPrefix>0.1.3</VersionPrefix>
     <!-- the RDCore.SDK package every project builds on, which brings the RDCore.SDK.Protocols package it depends on: one version for all of them. A build
          on a package that is not published passes its version and feed, as -p:RDCoreSdkVersion and -p:RestoreConfigFile. -->
-    <RDCoreSdkVersion>0.6.0-alpha</RDCoreSdkVersion>
+    <RDCoreSdkVersion>0.7.0-alpha</RDCoreSdkVersion>
     <!-- the .NET RDCore.SDK targets: the latest. -->
     <TargetFramework>net11.0</TargetFramework>
     <LangVersion>latest</LangVersion>
