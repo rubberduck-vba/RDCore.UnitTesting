@@ -7,7 +7,7 @@
 <hr/>
 
 > [!NOTE]
-> RDCore.UnitTesting is an alpha prerelease ([v0.1.3-alpha](https://github.com/rubberduck-vba/RDCore.UnitTesting/releases/tag/v0.1.3-alpha)), for `rdc` v0.7.2-alpha or a later 0.7 release. `rdc test <workspace>` runs a workspace's tests from the command line; the editor runs none.
+> RDCore.UnitTesting is an alpha prerelease ([v0.1.3-alpha](https://github.com/rubberduck-vba/RDCore.UnitTesting/releases/tag/v0.1.3-alpha)), for `rdc` v0.7.2-alpha or a later 0.7 release. `rdc test <workspace>` runs a workspace's tests from the command line. In HexIDE, the Test Explorer of the RDCore add-in 0.7.0-alpha or later runs them too. VS Code runs none.
 
 ---
 ## What it is
@@ -67,7 +67,7 @@ A run reads the annotations as the editor does:
 |Finding tests, and the [diagnostics](diagnostics/rdt00001.md) of a test that cannot run|Works in an RDCore platform that loads the extension.|
 |Running tests with `rdc test`: the run order, `'@TestCase` rows, `'@ExpectedError`, and the JUnit report|Works in an RDCore platform that loads the extension.|
 |`Assert`, in the `RDTest` library: its 13 checks, which compare as `=` and `Is` do in the calling module|Works.|
-|Running tests from the editor|Not implemented.|
+|Running tests from an editor|Works in HexIDE, with the RDCore add-in 0.7.0-alpha or later. Not implemented in VS Code.|
 
 ---
 [ACCUEIL](index.fr.md) • [HOME](index.md) | [RDCore](https://rubberduck-vba.github.io/RDCore/) | 🌐 [rubberduckvba.ca](https://rubberduckvba.ca)
