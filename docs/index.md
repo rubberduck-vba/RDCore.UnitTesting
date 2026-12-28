@@ -7,7 +7,7 @@
 <hr/>
 
 > [!NOTE]
-> RDCore.UnitTesting is an alpha prerelease ([v0.1.2-alpha](https://github.com/rubberduck-vba/RDCore.UnitTesting/releases/tag/v0.1.2-alpha)), for `rdc` v0.6.0-alpha or a later 0.6 release. `rdc test <workspace>` runs a workspace's tests from the command line; the editor runs none.
+> RDCore.UnitTesting is an alpha prerelease ([v0.1.3-alpha](https://github.com/rubberduck-vba/RDCore.UnitTesting/releases/tag/v0.1.3-alpha)), for `rdc` v0.7.2-alpha or a later 0.7 release. `rdc test <workspace>` runs a workspace's tests from the command line; the editor runs none.
 
 ---
 ## What it is
@@ -56,16 +56,6 @@ A run reads the annotations as the editor does:
 - When `'@TestModule`, `'@TestMethod`, `'@TestCase` or `'@ExpectedError` cannot be read (text after it, or an argument that is missing or of the wrong kind), the tests it is for do not run. They fail, and say why.
 - With text after it, `'@IgnoreTest` does not ignore its test, and a setup or cleanup annotation does not make its procedure run.
 - A value of a `'@TestCase` row is a literal. An expression such as `2 * 3`, or the name of a constant, fails its row.
-
-### Known limitations of `'@TestCase`
-
-On RDCore 0.6, some literals do not reach the test as written.
-
-|Value of a row|What happens|Instead|
-|---|---|---|
-|A date literal, `#2026-01-31#`|The row fails with error 13, Type mismatch.|For a `Date` parameter, write the date as a text, `"2026-01-31"`.|
-|`Nothing`|The row fails with error 91.|Write a test of its own that uses `Nothing`.|
-|A text written as an ISO date and time, `"2026-01-31T00:00:00"`|The test receives another text, such as `01/31/2026 00:00:00`.|Write a space in place of the `T`, and put the `T` back in the test: `Replace(value, " ", "T")`.|
 
 ---
 ## What works
